@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: integration
+
+logging:
+  level:
+    io.github.resilience4j: DEBUG
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      jobHandler1:
+        sliding-window-type: COUNT_BASED
+        sliding-window-size: 2
+        minimum-number-of-calls: 1
+
+        failure-rate-threshold: 100
+
+        wait-duration-in-open-state: 5s
+
+        permitted-number-of-calls-in-half-open-state: 1
+
+        automatic-transition-from-open-to-half-open-enabled: true
